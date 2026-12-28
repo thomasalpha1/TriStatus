@@ -1,0 +1,14 @@
+.DS_Store
+.build/
+*.xcuserstate
+xcuserdata/
+__pycache__/
+*.app/
+*.dSYM/
+*.dmg
+*.pkg
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx

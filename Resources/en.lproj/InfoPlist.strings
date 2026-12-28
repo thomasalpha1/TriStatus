@@ -1,0 +1,2 @@
+"NSLocationUsageDescription" = "Only when you request it, TriStatus uses Location access to show the current Wi-Fi name. No location coordinates are collected.";
+"NSLocationWhenInUseUsageDescription" = "Only when you request it, TriStatus uses Location access to show the current Wi-Fi name. No location coordinates are collected.";
