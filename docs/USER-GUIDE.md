@@ -4,18 +4,18 @@ English · [简体中文](USER-GUIDE.zh-CN.md) · [Home](../README.md)
 
 ## Installation
 
-**Current status:** source preview V0.5 Build15. No downloadable release, Developer ID-signed app, or notarized installer has been published. There is no Homebrew package to recommend yet.
+**Preview 1 — V0.5 Build15:** [download the Apple Silicon DMG](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg), [release notes](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1), [checksums](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/SHA256SUMS.txt). There is no Homebrew package to recommend. This is an unnotarized ad-hoc preview, not a Developer ID-signed app. macOS may block it; Gatekeeper assessment rejects this candidate. Intel, other-Mac and downloaded/quarantined installation are not validated.
 
-1. Follow the [source build instructions](../README.md#build-from-source) on a Mac with the required tools.
+1. Download the DMG linked above on an Apple Silicon Mac. No compiler is needed. Developers can alternatively use the [source build instructions](../README.md#build-from-source).
 2. Quit any running TriStatus copy using its menu bar right-click menu.
-3. Move the complete `.build/phase4b2/TriStatus.app` to `/Applications`. Do not copy just its executable.
+3. Open the DMG and drag the complete `TriStatus.app` into Applications. Do not copy just its executable. For a source build, the app is under `.build/phase4b2/`.
 4. Open TriStatus from Applications. Look for its combined icon in the **menu bar**; no Dock window is expected.
 
-Local ad-hoc signing is intended for personal development use. Do not disable Gatekeeper or remove security protections to install a transferred copy. Wider distribution remains separate work.
+If macOS blocks the preview, read [Apple’s official guidance](https://support.apple.com/en-us/102445) and decide whether you trust this particular app. Do not disable Gatekeeper or use quarantine-removal commands. If uncertain, stop. Local signature and DMG checks do not establish that downloaded/quarantined installation or another Mac will work.
 
-### Updating a local build
+### Updating the Preview or a local build
 
-Quit the old app, build the intended source revision, and replace the complete app in Applications. Open only one copy. Source updates are manual; there is no in-app update service. Changes in signing identity can affect system permission recognition; cross-Mac upgrades have not been fully tested.
+Quit the old app, download the intended Preview (or build the source revision), and replace the complete app in Applications. Open only one copy. Source updates are manual; there is no in-app update service. Changes in signing identity can affect system permission recognition; cross-Mac upgrades have not been fully tested.
 
 ### After restarting your Mac
 

@@ -1,7 +1,7 @@
 # Preview distribution preparation / 预览分发准备
 
-This document describes a locally verified candidate. **No downloadable Release has been published yet.**
-本文件描述本地已验证候选包，**尚未公开可下载 Release**。
+**Published unnotarized prerelease:** [v0.5.0-preview.1](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1). [DMG](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg) · [checksums](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/SHA256SUMS.txt).
+**已公开的未公证预发布：** V0.5 Build15，Apple Silicon，非 V1.0 正式版。
 
 ## Current route / 当前路线
 
@@ -24,7 +24,7 @@ Use a fresh output folder each time. Packaging copies only the ordinary app, str
 
 每次使用新的输出目录；仅处理构建 App 的复制品，剥离调试信息后重新 ad-hoc 签名，并核对个人构建路径。DMG 含 App、Applications 链接、中英文提示和 MIT，旁边生成校验和与构建清单。不更改已安装应用，不自动上传。
 
-## Before publishing / 发布前
+## Publication checklist / 发布检查
 
 1. Use a clean, committed source revision and record the build and asset SHA-256.
 2. Obtain the maintainer’s decision to publish an unnotarized preview with the limitations above.

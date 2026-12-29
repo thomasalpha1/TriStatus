@@ -3,15 +3,22 @@
 This file starts with the public source repository. It is not a reconstruction of every private development build.
 本记录从公开源码仓库开始，不追溯或虚构全部内部构建历史。
 
-## Unreleased — repository documentation / 仓库文档
+## v0.5.0-preview.1 — V0.5 Build15
+
+- [First downloadable Apple Silicon Preview](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1), DMG plus SHA-256 checksums.
+- Ad-hoc only; NOT Developer ID-signed or notarized. macOS may block it, and another-Mac/quarantined installation remains untested.
+- Exact app source: `a8e2b4d`; the existing verified DMG is published without rebuilding or changing app behavior.
+- 中英文下载入口与安装限制已提供。仅 Apple Silicon，部署目标 macOS 14+，非 V1.0 正式版。
+
+## Repository documentation / 仓库文档
 
 - Actual app view previews with isolated demo data; reproducible renderer.
-- Local-only ad-hoc preview DMG packaging, read-first notice and checksums; no binary Release published.
+- Reproducible local preview DMG packaging, read-first notice and checksums. The first Preview is now published as noted above.
 
 - Complete English/简体中文 README, user guides and FAQ.
 - Bilingual architecture, privacy, known-limitations, test-scope, and engineering notes.
 - Contribution, support and security-reporting guidance; bug/documentation issue forms.
-- No application behavior, system permissions, or installed app changes. No binary release.
+- Documentation revisions did not change application behavior, system permissions, or the installed app. Binary Preview publication is recorded above.
 
 ## Source preview — V0.5 Build15
 

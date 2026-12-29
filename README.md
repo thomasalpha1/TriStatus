@@ -6,6 +6,8 @@
 <p align="center"><strong>Battery, network, and volume. One native Mac menu bar icon.</strong></p>
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
 <p align="center">
+  <a href="https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg"><strong>Download Preview DMG — Apple Silicon</strong></a> ·
+  <a href="https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1">Release notes</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="docs/USER-GUIDE.md">User guide</a> ·
   <a href="https://github.com/thomasalpha1/TriStatus/issues">Report an issue</a>
@@ -13,7 +15,7 @@
 
 TriStatus brings everyday system status into one compact icon and a simple native panel. Check your battery, see your current connection, adjust volume, or switch audio outputs without opening three separate menus.
 
-> **Source preview · V0.5 Build15.** There is currently no downloadable app release. Local builds use ad-hoc signing and are not Developer ID-signed or notarized. See [installation and distribution status](docs/USER-GUIDE.md#installation).
+> **Preview 1 · V0.5 Build15 · Apple Silicon only · macOS 14+ target.** This download is **ad-hoc signed, NOT Developer ID-signed or Apple-notarized**. macOS may block it; Gatekeeper assessment rejects this candidate. It is not a guaranteed one-click install. Read the [installation limits](docs/USER-GUIDE.md#installation) before downloading. Intel and other-Mac installation are not validated.
 
 ## The panel
 
@@ -42,6 +44,14 @@ TriStatus brings everyday system status into one compact icon and a simple nativ
 - **Your language:** English, 简体中文, or Follow System. Local help and a confirmed settings reset are included.
 
 TriStatus stays focused: no Wi-Fi scanning or connection management, passwords, independent Bluetooth manager, telemetry, automatic updates, or launch-at-login service. Scrolling scrolls the panel; it never adjusts volume.
+
+## Download & install
+
+1. [Download the Preview DMG](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg) (about 2.8 MB); [release details](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1) · [SHA-256 checksums](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/SHA256SUMS.txt). No Xcode or compiler is needed for this package.
+2. Open the DMG and drag the complete `TriStatus.app` to Applications. Quit an existing copy before replacing it.
+3. Open from Applications and look in the **menu bar**, not the Dock. No login-at-start service is installed.
+
+**If macOS blocks it:** review [Apple’s official guidance](https://support.apple.com/en-us/102445) and make your own per-app trust decision only if you trust the source. If uncertain, stop. Do not disable Gatekeeper or run quarantine-removal commands. Real downloaded/quarantined installation and another-Mac installation remain untested. [Full guide →](docs/USER-GUIDE.md#installation)
 
 ## Requirements
 

@@ -4,18 +4,18 @@
 
 ## 安装
 
-**当前状态：** 源码预览版 V0.5 Build15。尚无可下载发行版、Developer ID 签名或已公证安装包，也没有可推荐的 Homebrew 安装命令。
+**Preview 1 · V0.5 Build15：** [下载 Apple Silicon DMG](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg)、[发行说明](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1)、[校验文件](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/SHA256SUMS.txt)。尚无 Homebrew 安装命令。本包只有 ad-hoc 签名，没有 Developer ID 或 Apple 公证，macOS 可能拦截；Gatekeeper 评估实际拒绝。Intel、另一台 Mac 和真实下载隔离标记下的安装仍未验证。
 
-1. 在具备工具的 Mac 上按[源码构建说明](../README.zh-CN.md#从源码构建)操作。
+1. 在 Apple Silicon Mac 上下载上方 DMG，不需要编译器。开发者也可按[源码构建说明](../README.zh-CN.md#从源码构建)操作。
 2. 从菜单栏图标的右键菜单退出已运行的 TriStatus。
-3. 将完整 `.build/phase4b2/TriStatus.app` 放到 `/Applications`，不要只复制其中的可执行文件。
+3. 打开 DMG，将完整 `TriStatus.app` 拖入 Applications，不要只复制其中的可执行文件；源码构建的 App 位于 `.build/phase4b2/`。
 4. 从 Applications 打开，查看**菜单栏**中的组合图标；没有 Dock 窗口是正常现象。
 
-本地 ad-hoc 签名用于个人开发使用。不要为安装传来的副本关闭 Gatekeeper 或其他系统保护。面向其他 Mac 的分发仍需单独准备。
+若 macOS 拦截，先阅读 [Apple 官方说明](https://support.apple.com/en-us/102445)，自行判断是否信任这个应用。不要全局关闭 Gatekeeper 或执行移除隔离属性的命令；无法确认时停止安装。本机签名和 DMG 校验通过，不代表真实下载隔离或另一台 Mac 安装已通过。
 
-### 更新本地构建
+### 更新 Preview 或本地构建
 
-先退出旧应用，构建所需源码版本，再用完整新 App 替换 Applications 中的副本。保持只打开一个副本。源码更新为手动操作，没有应用内自动更新；签名身份变化可能影响系统权限识别，跨 Mac 升级未充分验证。
+先退出旧应用，下载所需 Preview（或构建源码），再用完整新 App 替换 Applications 中的副本。保持只打开一个副本。源码更新为手动操作，没有应用内自动更新；签名身份变化可能影响系统权限识别，跨 Mac 升级未充分验证。
 
 ### 重启 Mac 以后
 

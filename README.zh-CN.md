@@ -6,6 +6,8 @@
 <p align="center"><strong>电池、网络、音量，一个原生 Mac 菜单栏图标。</strong></p>
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
 <p align="center">
+  <a href="https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg"><strong>下载 Preview DMG — 仅 Apple Silicon</strong></a> ·
+  <a href="https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1">发行说明</a> ·
   <a href="#从源码构建">从源码构建</a> ·
   <a href="docs/USER-GUIDE.zh-CN.md">使用说明书</a> ·
   <a href="https://github.com/thomasalpha1/TriStatus/issues">反馈问题</a>
@@ -13,7 +15,7 @@
 
 TriStatus 将日常需要的系统状态整合到一个紧凑图标与简洁原生面板中：查看电量、了解当前连接、调节音量或切换音频输出，无需分别打开三个菜单。
 
-> **源码预览版 · V0.5 Build15。** 当前没有可下载的应用发行版。本地构建采用 ad-hoc 签名，尚无 Developer ID 签名或 Apple 公证。参见[安装与分发状态](docs/USER-GUIDE.zh-CN.md#安装)。
+> **Preview 1 · V0.5 Build15 · 仅 Apple Silicon · 部署目标 macOS 14+。** 下载包采用 **ad-hoc 签名，没有 Developer ID 签名和 Apple 公证**，macOS 可能拦截；该候选的 Gatekeeper 评估实际拒绝，不能保证下载后直接打开。请先阅读[安装限制](docs/USER-GUIDE.zh-CN.md#安装)。Intel 和另一台 Mac 的安装尚未验证。
 
 ## 面板展示
 
@@ -42,6 +44,14 @@ TriStatus 将日常需要的系统状态整合到一个紧凑图标与简洁原�
 - **语言与偏好：** 简体中文、English、跟随系统；本地帮助和带确认的重置设置。
 
 保持轻量：不扫描或管理 Wi-Fi、不读取密码、不管理独立蓝牙设备、无遥测、自动更新或登录自启服务。滚轮只滚动面板，不修改音量。
+
+## 下载与安装
+
+1. [下载 Preview DMG](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/TriStatus-macOS-arm64-preview.dmg)（约 2.8 MB）；[发行说明](https://github.com/thomasalpha1/TriStatus/releases/tag/v0.5.0-preview.1) · [SHA-256 校验文件](https://github.com/thomasalpha1/TriStatus/releases/download/v0.5.0-preview.1/SHA256SUMS.txt)。使用安装包不需要 Xcode 或编译器。
+2. 打开 DMG，将完整 `TriStatus.app` 拖到 Applications；替换旧副本前先退出。
+3. 从 Applications 打开，查看**菜单栏**，不是 Dock；应用没有登录自启。
+
+**遇到系统拦截：** 阅读 [Apple 官方说明](https://support.apple.com/en-us/102445)，仅在信任来源时自行决定是否批准单个应用；无法确认时停止安装。不要关闭全局 Gatekeeper，也不要执行移除隔离属性的终端命令。真实下载隔离标记和另一台 Mac 的安装流程仍未验证。[完整安装说明 →](docs/USER-GUIDE.zh-CN.md#安装)
 
 ## 系统要求
 
