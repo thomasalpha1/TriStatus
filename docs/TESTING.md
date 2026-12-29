@@ -1,16 +1,18 @@
-# 测试范围
+# Test scope
 
-`python3 scripts/build.py`执行状态边界、本地化、内存音频写入、声道平衡/部分失败回读、面板生命周期/监听释放、SSID 权限与超时、Retina 图标及 UI 更新隔离回归，再构建普通应用。
+English · [简体中文](TESTING.zh-CN.md)
 
-写操作测试使用内存音频后端，不修改真实音量、默认输出或隐私授权。独立 GUI/属性探针与生产应用分开，不把模拟通过等同于硬件通过。
+Run `python3 scripts/build.py` on a suitable development Mac. It checks state boundaries, localization, memory-backed audio writes, channel balance/partial-write readback, panel lifecycle/monitor release, SSID authorization/timeouts, Retina icon rendering and UI update isolation, then builds the ordinary app.
 
-本机既有性能证据：
+Audio write tests use memory backends, not actual volume, default-output or privacy changes. GUI/property probes are separate from production. The synthetic GUI harness is compiled, not automatically launched by the build. Fake-backend success is not physical hardware validation. No hosted CI result is currently claimed.
 
-| 条件 | CPU 均/峰（单核100%） | RSS 均/峰 |
+## Existing development-Mac observations
+
+| Conditions | CPU mean / peak (100% = one core) | RSS mean / peak |
 | --- | --- | --- |
-| 连续120分钟、5秒节拍、清醒观测 | 0.043 / 0.410% | 38.29 / 39.70 MiB |
-| 24小时墙钟、30秒节拍、日常驻留与自然睡眠 | 0.046 / 1.517% | 34.34 / 52.67 MiB |
+| Continuous 120 minutes, awake, 5-second cadence | 0.043 / 0.410% | 38.29 / 39.70 MiB |
+| 24-hour wall-clock daily use, natural sleep, 30-second cadence | 0.046 / 1.517% | 34.34 / 52.67 MiB |
 
-24小时窗口只有约7小时46分钟有效CPU区间，睡眠估计约15小时14分钟，其余包含被整段排除的睡眠包络内清醒部分及正常尾部。缺失不填CPU0，均值仅基于有效区间；RSS为resident MiB而非physical footprint。条件和节拍不同，不能据此宣称优化比例或不存在任何泄漏。
+The 24-hour window had about 7h46m of valid CPU intervals and about 15h14m estimated sleep. The remainder includes awake time excluded within sleep envelopes and the normal tail. Missing samples are not zero CPU; averages use valid intervals. RSS is resident memory, not physical footprint. Cadences and conditions differ, so these numbers do not establish a causal optimization percentage or absence of all leaks.
 
-同机测试未观察持续资源累积或新增崩溃报告，但不覆盖所有短暂卡顿、硬件恢复与长期能耗。未测项见KNOWN-ISSUES.md；本项目不默认启用任何长期性能监控。
+These observations apply to one development Mac/build, not a benchmark of arbitrary hardware. No unexplained sustained accumulation or new crash report was observed in those runs; brief hangs, all recovery scenarios and long-term energy are not fully covered. See [known limitations](KNOWN-ISSUES.md). The application does not enable ongoing performance monitoring by default.

@@ -1,72 +1,84 @@
-# TriStatus
+<p align="center">
+  <img src="docs/images/app-icon-navy.png" width="104" alt="TriStatus navy application icon">
+</p>
 
-![TriStatus application icon](docs/images/app-icon-navy.png)
+<h1 align="center">TriStatus</h1>
+<p align="center"><strong>Battery, network, and volume. One native Mac menu bar icon.</strong></p>
+<p align="center">English · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="center">
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="docs/USER-GUIDE.md">User guide</a> ·
+  <a href="https://github.com/thomasalpha1/TriStatus/issues">Report an issue</a>
+</p>
 
-**一个菜单栏图标，查看电池、网络与音量。**
+TriStatus brings everyday system status into one compact icon and a simple native panel. Check your battery, see your current connection, adjust volume, or switch audio outputs without opening three separate menus.
 
-A lightweight native macOS menu bar utility for battery, network and volume — built with Swift, SwiftUI and AppKit.
+> **Source preview · V0.5 Build15.** There is currently no downloadable app release. Local builds use ad-hoc signing and are not Developer ID-signed or notarized. See [installation and distribution status](docs/USER-GUIDE.md#installation).
 
-当前为源码预览版本（应用内 V0.5 Build15）。维护者：[thomasalpha1](https://github.com/thomasalpha1)。本仓库首次发布仅提供源码；没有可下载的已公证安装包。
+## At a glance
 
-## 功能
+| Part | What it shows |
+| --- | --- |
+| Open battery ring | Real battery level; red at 20% or lower, green while charging above that threshold |
+| Center symbol | Wi-Fi, Ethernet, or offline connection state |
+| Four curved dots | Volume in four steps; dim when muted or at zero, blue for a reliably identified Bluetooth audio output |
 
-- 开口电量圆环：真实电量、低电量警示、充电与供电状态。
-- 网络：Wi-Fi / Ethernet / 离线；在权限允许时按需显示当前 Wi-Fi 名称。
-- 音量：四点指示、滑块、静音、可用输出设备切换；蓝牙输出显示蓝色圆点。
-- 原生无箭头面板，支持 Esc 和外部点击关闭；简体中文 / English / 跟随系统。
-- 电池、Wi-Fi、声音的系统设置入口，以及本地帮助和确认重置。
+![Program-generated examples of the TriStatus menu bar icon](docs/images/icon-render-preview.png)
 
-没有 Wi-Fi 扫描、网络管理、密码读取、独立蓝牙管理、登录自启、遥测或自动更新。鼠标滚轮用于滚动页面，不调节音量。
+*These are synthetic icon examples, not a screenshot of live readings. Privacy-reviewed screenshots of the current panel are still to be added.*
 
-## 图标预览
+## Everyday controls
 
-![Synthetic icon rendering](docs/images/icon-render-preview.png)
+- **Battery:** percentage, power source, charging state, and a shortcut to macOS Battery Settings.
+- **Network:** Wi-Fi / Ethernet / offline, optional current Wi-Fi name, and Wi-Fi Settings.
+- **Volume:** drag the slider, mute/unmute, and choose an available output. Built-in speakers and AirPods have been tested on the development Mac.
+- **Native panel:** left-click to open or close; click outside or press Esc to dismiss. Right-click for Settings, About, or Quit.
+- **Your language:** English, 简体中文, or Follow System. Local help and a confirmed settings reset are included.
 
-图中是程序生成的合成状态，不是当前系统读数；设计自早期版本沿用。真实界面截图发布前需隐去 SSID 和私人设备名称。
+TriStatus stays focused: no Wi-Fi scanning or connection management, passwords, independent Bluetooth manager, telemetry, automatic updates, or launch-at-login service. Scrolling scrolls the panel; it never adjusts volume.
 
-## 从源码构建
+## Requirements
 
-部署目标为 macOS 14+，需要具备 Swift 6 编译器的 Xcode 和 Python 3。仅当前 Apple Silicon 开发环境经过验证；其他系统、架构和设备兼容性未作保证。没有第三方依赖。
+- **Deployment target:** macOS 14 or later.
+- **Validated environment:** the development Apple Silicon Mac. Intel, other hardware, and all supported OS versions have not been fully validated.
+- **To build:** Xcode with a Swift 6 compiler and Python 3. No third-party dependencies.
+
+## Build from source
 
 ```sh
+git clone https://github.com/thomasalpha1/TriStatus.git
+cd TriStatus
 python3 scripts/build.py
 open .build/phase4b2/TriStatus.app
 ```
 
-构建脚本先执行自动回归，再生成本机架构的 ad-hoc 签名应用；不会自动启动它。打开前先退出其他 TriStatus 副本。
+The script runs automated checks and creates a local ad-hoc-signed app for the current architecture. It does not launch the app, request Location permission, or change system audio. Quit other copies before opening your build.
 
-如需安装，退出应用后将完整 TriStatus.app 复制到 Applications，再打开。重启后需手动启动。卸载时先退出，将 app 移到废纸篓即可；没有需要移除的登录辅助服务。偏好可保留，重置只影响本应用选项，不改系统音量、网络或权限。
+For local use, move the complete `TriStatus.app` to `/Applications`. Open it from Applications and look in the **menu bar**, not the Dock. TriStatus does not start automatically after a restart. [Installation, update, and uninstall guide →](docs/USER-GUIDE.md#installation)
 
-此本地签名构建未经过 Developer ID 签名或公证，不等同于可在其他 Mac 直接安装的发行包；不要关闭 Gatekeeper 或改动系统安全策略。
+## Privacy and limitations
 
-## 技术与测试
+The app makes no outbound server requests and has no accounts, telemetry, or update service. Location access is requested only through your explicit Wi-Fi-name action; TriStatus does not collect coordinates or read Wi-Fi passwords. Audio writes happen only in response to user controls. [Privacy details →](docs/PRIVACY.md)
 
-- 公开 IOKit 电源、Network、CoreAudio、CoreWLAN 和 Core Location API。
-- 事件驱动基础状态，配合有限低频恢复刷新；阻塞读取在后台、单飞运行，超时结果隔离。
-- 音频只响应用户明确操作写入，之后回读真实状态；虚拟主音量兼容及部分失败保护。
-- 音频状态与概览 UI 更新隔离，保留稳定视图身份。
-- 自动音频写入测试使用内存后端；不修改测试机器的真实音量、默认输出或隐私授权。
+**Known issue:** the Wi-Fi-name prompt can occasionally reappear during use of the same version. The cause is not confirmed; basic connection status remains available. This is not marked fixed. [Known issues and untested environments →](docs/KNOWN-ISSUES.md)
 
-本机曾完成连续 120 分钟清醒采样与 24 小时墙钟日常驻留。后者包含睡眠，有效 CPU 采样约 7 小时 46 分钟，不能称为 24 小时连续有效采样或无泄漏证明。详见 [测试范围](docs/TESTING.md)。
+## Documentation
 
-## 隐私与已知限制
+- [User guide & FAQ](docs/USER-GUIDE.md) · [中文说明书](docs/USER-GUIDE.zh-CN.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Engineering notes](docs/ENGINEERING.md)
+- [Test scope](docs/TESTING.md) · [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security reporting](SECURITY.md)
 
-没有遥测、账户、后台联网、扫描或密码读取。定位只为系统允许读取当前 SSID，需用户明确操作；不采集坐标。关闭面板清空名称，普通构建不写诊断文件。
+## Inspiration and acknowledgments
 
-**已知问题：** 同一版本使用期间，用户偶尔再次看到“显示 Wi-Fi 名称”，点击后再次出现系统定位授权弹窗。尚未确认根因或修复；其他基础网络显示仍可用。
+TriStatus was inspired by [Status Trio](https://github.com/lingyired/status-trio). Its menu bar interaction and panel lifecycle approaches were also consulted during development. Thank you to the upstream author for sharing the implementation and experience.
 
-[架构](docs/ARCHITECTURE.md) · [隐私](docs/PRIVACY.md) · [已知问题](docs/KNOWN-ISSUES.md)
+TriStatus is maintained independently with a deliberately smaller scope: battery, current network, and audio controls. Network management stays in macOS System Settings. Status Trio's license is available in its [Apache-2.0 LICENSE](https://github.com/lingyired/status-trio/blob/main/LICENSE).
 
-## 致谢与项目定位
+## Development and license
 
-TriStatus 的产品思路受到 [Status Trio](https://github.com/lingyired/status-trio) 启发，开发过程中也参考了其菜单栏交互与面板生命周期的处理思路。感谢原作者公开分享实现与经验。
+Developed with AI assistance for implementation, tests, and documentation; product requirements and interaction choices are maintainer-led. Build and test scope are documented rather than implied to cover every Mac.
 
-TriStatus 是独立维护的轻量实现，聚焦电池、当前网络与音量的三合一显示和基础操作；网络管理交由 macOS 系统设置处理，不包含高级监控或 Wi-Fi 扫描。
+[MIT License](LICENSE) © 2026 [thomasalpha1](https://github.com/thomasalpha1).
 
-Status Trio 的许可证见其 [Apache-2.0 LICENSE](https://github.com/lingyired/status-trio/blob/main/LICENSE)。
-
-## 开发与许可
-
-项目使用 AI 辅助实现、测试和文档迭代；产品需求与交互选择由维护者主导，发布内容在公开前由维护者审阅。
-
-MIT License © 2026 thomasalpha1，参见 [LICENSE](LICENSE)。
+If TriStatus is useful to you, a star or a thoughtful bug report is appreciated.

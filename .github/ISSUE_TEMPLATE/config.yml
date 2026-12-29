@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide and FAQ / 说明书与常见问题
+    url: https://github.com/thomasalpha1/TriStatus/blob/main/docs/USER-GUIDE.md
+    about: Read the guide before reporting / 反馈前可先查看指南
+  - name: Known issues / 已知问题
+    url: https://github.com/thomasalpha1/TriStatus/blob/main/docs/KNOWN-ISSUES.md
+    about: Check limitations and existing reports / 查看限制与已知反馈

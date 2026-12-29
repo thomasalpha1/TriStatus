@@ -1,13 +1,15 @@
-# 已知问题与验证范围
+# Known issues and validation limits
 
-## Wi-Fi 名称重复授权
+English · [简体中文](KNOWN-ISSUES.zh-CN.md)
 
-用户报告同版本使用期间，偶尔退回“显示 Wi-Fi 名称”按钮，点击后再次弹定位授权。根因未确认，不标记已修复。代码只允许显式操作请求授权，系统名称访问权限由 macOS 管理，不能缓存旧授权绕过当前系统决定。
+## Repeated Wi-Fi-name permission prompt
 
-基础连接状态及系统 Wi-Fi 设置入口可继续使用。不要求用户重置隐私权限或提供密码来排查。若报告问题，请说明应用版本、系统版本、何时发生及弹窗按钮，截图请隐去 SSID 和个人信息。
+Same-version use can occasionally return to the Show Wi-Fi Name action and show another Location prompt when clicked. The cause is unconfirmed; it is not marked fixed. Requests are only allowed through explicit user action, and current macOS permission decisions must be respected rather than bypassed with stale cached authorization.
 
-## 未充分验证
+Basic connection state and the Wi-Fi Settings shortcut remain available. Do not reset privacy permissions or supply passwords to troubleshoot this. Reports should include app/OS version, when it occurred and the prompt choices, with private network names removed.
 
-其他音频硬件、Intel 架构、较旧 macOS、多显示器/不同缩放、真实定位拒绝完整流程、非居中声道平衡，以及长期能耗与驱动永久挂起恢复。内置扬声器/AirPods 的本机人工通过结果不能外推全部设备。
+## Not comprehensively tested
 
-目前无 Developer ID 签名或公证的安装包。开源源码发布不代表跨机器安装/权限识别已经验证。
+Other audio devices, Intel, other macOS versions, multiple displays/scaling, the complete real-device permission-denial flow, non-centered channel balance, long-term energy use and recovery from indefinitely hung drivers remain unverified. Development-Mac speaker/AirPods checks do not cover every device.
+
+No Developer ID-signed or notarized installer has been released. A public source repository does not establish cross-Mac installation or permission-identity compatibility. The deployment target is macOS 14+, not a statement that every target environment passed testing.

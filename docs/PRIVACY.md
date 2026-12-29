@@ -1,9 +1,13 @@
-# 隐私
+# Privacy
 
-TriStatus 的正式应用没有遥测、更新服务、在线账户或后台主动联网。
+English · [简体中文](PRIVACY.zh-CN.md)
 
-电池与音频读取只使用公开系统接口；音量、静音和默认输出仅在用户明确操作时写入。不会主动连接/断开蓝牙设备。
+The shipped app has no telemetry, update service, online account or proactive server requests.
 
-当前 SSID 受 macOS 定位权限约束。不会在启动时主动请求授权，不采集坐标、不扫描网络、不读取保存网络配置或密码；面板关闭后清空名称缓存。普通构建不输出诊断文件。
+Battery and audio access use public system APIs. Volume, mute and default output changes respond only to explicit user controls; the app does not connect/disconnect Bluetooth devices.
 
-提交 Issue 前请去掉截图/日志中的网络名称、设备私人名称、邮箱、文件路径或其他个人信息。项目不要求上传原始机器诊断数据。
+macOS restricts current Wi-Fi-name access through Location permission. TriStatus does not request it on launch or merely opening the main panel; the explicit name action may request it. It collects no coordinates, does not scan networks, read saved network profiles/passwords, or change connections. Closing the panel clears the name cache. Normal builds do not write diagnostic files.
+
+GitHub pages, badges or external documentation links are not background network requests by the installed app. No automatic app monitoring is enabled by reading these docs.
+
+Remove network identifiers, private device names, email addresses, machine paths and credentials before submitting issues, logs or screenshots. Raw machine diagnostics are not required. See [known issues](KNOWN-ISSUES.md) for the unresolved repeat permission prompt and [security reporting](../SECURITY.md).

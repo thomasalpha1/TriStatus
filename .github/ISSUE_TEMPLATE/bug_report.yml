@@ -1,0 +1,38 @@
+name: Bug report / 缺陷反馈
+description: Report a reproducible problem / 提供可复现问题
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Read known issues first. Remove private SSIDs, device names, paths and credentials. 请先查阅已知问题，并脱敏截图与日志。"
+  - type: input
+    id: version
+    attributes:
+      label: App version and build / 应用版本与 Build
+      placeholder: "V0.5 Build15; source commit if known"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS and architecture / 系统与架构
+      placeholder: "macOS version; Apple Silicon or Intel"
+    validations:
+      required: true
+  - type: input
+    id: audio
+    attributes:
+      label: Output type if relevant / 相关音频输出类型
+      placeholder: "Built-in speakers, AirPods, USB, HDMI; no private device names"
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected and actual result / 步骤、预期和实际结果
+      description: "Include frequency and whether wake or device changes were involved. 请说明频率及是否与唤醒/设备变化有关。"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional redacted evidence / 可选脱敏证据
+      description: "No passwords, network identifiers or full raw machine logs. 不上传密码、网络标识或完整原始机器日志。"

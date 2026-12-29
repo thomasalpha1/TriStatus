@@ -1,0 +1,19 @@
+name: Documentation / 文档改进
+description: Suggest a correction or translation / 说明文档错误或翻译建议
+title: "[Docs]: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page and language / 页面与语言
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change and why? / 建议修改什么，为什么？
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Do not include private system data. 请勿附带私人系统信息。"
