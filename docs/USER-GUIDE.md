@@ -82,3 +82,7 @@ Right-click → **Settings** to choose Follow System, 简体中文, or English. 
 **Why is the icon missing after a restart?** Open the app from Applications; auto-start is not implemented. Also make sure only one copy is open.
 
 **Where do I report a bug?** Use [Support](../SUPPORT.md), include a minimal reproduction, and remove private network/device names from screenshots. See [Privacy](PRIVACY.md) and [Known issues](KNOWN-ISSUES.md).
+
+## Interface examples / 界面展示
+
+[Actual app views with demonstration data / 使用演示数据的实际界面](SCREENSHOTS.md) · [Preview preparation and limits / 预览包准备与限制](PREVIEW-DISTRIBUTION.md)

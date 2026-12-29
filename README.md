@@ -15,6 +15,12 @@ TriStatus brings everyday system status into one compact icon and a simple nativ
 
 > **Source preview · V0.5 Build15.** There is currently no downloadable app release. Local builds use ad-hoc signing and are not Developer ID-signed or notarized. See [installation and distribution status](docs/USER-GUIDE.md#installation).
 
+## The panel
+
+<p align="center"><img src="docs/images/panel-en.png" width="340" alt="Actual TriStatus panel rendered with demonstration battery, Wi-Fi and audio data"></p>
+
+*Actual app views with isolated demonstration data, not live system readings. No personal network or device information is shown. [Settings and Chinese views →](docs/SCREENSHOTS.md)*
+
 ## At a glance
 
 | Part | What it shows |
@@ -25,7 +31,7 @@ TriStatus brings everyday system status into one compact icon and a simple nativ
 
 ![Program-generated examples of the TriStatus menu bar icon](docs/images/icon-render-preview.png)
 
-*These are synthetic icon examples, not a screenshot of live readings. Privacy-reviewed screenshots of the current panel are still to be added.*
+*Program-generated icon state examples, not live readings.*
 
 ## Everyday controls
 

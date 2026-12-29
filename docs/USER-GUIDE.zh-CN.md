@@ -82,3 +82,7 @@ Volume 标题右侧“设置”打开系统声音设置。自动写入测试使�
 **重启后找不到图标？** 从 Applications 手动打开，本应用没有自启。确认只运行一个副本。
 
 **如何反馈？** 见[支持与反馈](../SUPPORT.md)，附最小复现步骤并隐去网络名和私人设备名。另见[隐私](PRIVACY.zh-CN.md)与[已知问题](KNOWN-ISSUES.zh-CN.md)。
+
+## Interface examples / 界面展示
+
+[Actual app views with demonstration data / 使用演示数据的实际界面](SCREENSHOTS.md) · [Preview preparation and limits / 预览包准备与限制](PREVIEW-DISTRIBUTION.md)

@@ -5,6 +5,9 @@ This file starts with the public source repository. It is not a reconstruction o
 
 ## Unreleased — repository documentation / 仓库文档
 
+- Actual app view previews with isolated demo data; reproducible renderer.
+- Local-only ad-hoc preview DMG packaging, read-first notice and checksums; no binary Release published.
+
 - Complete English/简体中文 README, user guides and FAQ.
 - Bilingual architecture, privacy, known-limitations, test-scope, and engineering notes.
 - Contribution, support and security-reporting guidance; bug/documentation issue forms.

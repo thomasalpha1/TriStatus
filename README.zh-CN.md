@@ -15,6 +15,12 @@ TriStatus 将日常需要的系统状态整合到一个紧凑图标与简洁原�
 
 > **源码预览版 · V0.5 Build15。** 当前没有可下载的应用发行版。本地构建采用 ad-hoc 签名，尚无 Developer ID 签名或 Apple 公证。参见[安装与分发状态](docs/USER-GUIDE.zh-CN.md#安装)。
 
+## 面板展示
+
+<p align="center"><img src="docs/images/panel-zh-CN.png" width="340" alt="实际 TriStatus 面板组件，使用演示电池、网络与音频数据"></p>
+
+*使用实际应用视图和隔离演示数据生成，不代表实时系统读数，不含私人网络或设备信息。[设置与英文展示 →](docs/SCREENSHOTS.md)*
+
 ## 一眼读懂图标
 
 | 部分 | 含义 |
@@ -25,7 +31,7 @@ TriStatus 将日常需要的系统状态整合到一个紧凑图标与简洁原�
 
 ![程序生成的 TriStatus 菜单栏图标示例](docs/images/icon-render-preview.png)
 
-*这是合成状态示意，并非实时系统读数截图。当前面板的真实截图待隐私检查后补充。*
+*程序生成的图标状态示意，并非实时系统读数。*
 
 ## 日常功能
 
