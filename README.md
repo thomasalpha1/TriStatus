@@ -57,6 +57,14 @@ open .build/phase4b2/TriStatus.app
 
 [架构](docs/ARCHITECTURE.md) · [隐私](docs/PRIVACY.md) · [已知问题](docs/KNOWN-ISSUES.md)
 
+## 致谢与项目定位
+
+TriStatus 的产品思路受到 [Status Trio](https://github.com/lingyired/status-trio) 启发，开发过程中也参考了其菜单栏交互与面板生命周期的处理思路。感谢原作者公开分享实现与经验。
+
+TriStatus 是独立维护的轻量实现，聚焦电池、当前网络与音量的三合一显示和基础操作；网络管理交由 macOS 系统设置处理，不包含高级监控或 Wi-Fi 扫描。
+
+Status Trio 的许可证见其 [Apache-2.0 LICENSE](https://github.com/lingyired/status-trio/blob/main/LICENSE)。
+
 ## 开发与许可
 
 项目使用 AI 辅助实现、测试和文档迭代；产品需求与交互选择由维护者主导，发布内容在公开前由维护者审阅。
